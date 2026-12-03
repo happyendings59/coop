@@ -2,7 +2,7 @@
 
 > © 2026 Kenneth William Mayle. Licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/.
 
-**Status: PROPOSED, NOT APPLIED.** Plan drafted 2026-12-01 11:10 PM to 2026-12-02 CST from Kenny's idea of 2026-12-01 (thread "Spec verifiable grid dispatch record"). Nothing here is built, tested with a utility, or reviewed by a NERC compliance professional. Sources were read on 2026-12-02 unless marked otherwise; anything marked **not checked** was not read and must not be relied on.
+**Status: PROPOSED, NOT APPLIED.** Direction approved by Kenny 2026-12-02 11:58 PM CST (GDR1 items 1 to 7 and 9, see the end); nothing is built for a utility. Plan drafted 2026-12-01 11:10 PM to 2026-12-02 CST from Kenny's idea of 2026-12-01 (thread "Spec verifiable grid dispatch record"). Nothing here is built, tested with a utility, or reviewed by a NERC compliance professional. Sources were read on 2026-12-02 unless marked otherwise; anything marked **not checked** was not read and must not be relied on.
 
 Open-questions list: code **GDR1**, at the end.
 
@@ -25,15 +25,15 @@ The coop repo already has most of the conceptual layer, as spec text (no code ye
 
 | Coop piece | Where | Used here as |
 |---|---|---|
-| Signer registry (who may sign which facts, credential, validity) | [core.md §4.1](../core.md) S1 to S3 | The registry of issuer keys: operators, systems, engineers, witnesses |
+| Signer registry (who may sign which facts, credential, validity) | [core.md §4.1](core.md) S1 to S3 | The registry of issuer keys: operators, systems, engineers, witnesses |
 | Honest labels, P7 ("every attestation shows who actually signed it") | core.md §1 | Every record names the real signer; a system key never poses as a person |
 | Fingerprint off-chain records, D2/D3 | core.md §2 | Only hashes leave the utility; content stays inside (CEII) |
 | Signed event records, anchored hashes, JC1/JC2 | core.md §13.1 | Exactly this pattern, applied to grid events |
 | Chain-agnostic, published criteria, migration | core.md §9 | The optional anchor is swappable (RFC 3161 TSA, Bitcoin via OpenTimestamps, other) |
 | Governance layers with time-lock | core.md §10 | Policy changes (which events are mandatory, witness admission) |
-| `state_hash_chain`, append-only | [document-delivery.md](../document-delivery.md) | Same append-only idea; GDR uses a Merkle tile log instead of per-object chains |
+| `state_hash_chain`, append-only | [document-delivery.md](document-delivery.md) | Same append-only idea; GDR uses a Merkle tile log instead of per-object chains |
 
-What is new here: the grid event schema, the passive attach points, the witness cosigning, and the audit evidence mapping. Proposed: this file becomes `spec/grid-record.md` once Kenny approves, with core.md §13.1 linking to it.
+What is new here: the grid event schema, the passive attach points, the witness cosigning, and the audit evidence mapping. Approved 2026-12-02 (GDR1 item 1): this file is `spec/grid-record.md`, and core.md §13.1 links to it.
 
 ## 4. Existing standards that already do most of the hard parts
 
@@ -234,7 +234,16 @@ Per core.md §10: which event kinds are mandatory, retention, witness admission 
 
 ---
 
-## GDR1: open questions (answer by number, e.g. "yes to 3")
+## GDR1: answers (Kenny, 2026-12-02 11:58 PM CST)
+
+Yes to 1, 2, 3, 4, 5, 6, 7 and 9. Phase 0 is queued for Ollama on Hick in happyendings59/local-ai-studio `projects/grid-record/`.
+
+- **Item 8 (which ABB):** "not too important"; he remembers PassPort and "maybe an ABB Ventyx". Read 2026-12-03: ABB agreed on May 5, 2010 to buy Ventyx (Atlanta) for "more than $1 billion", software for "asset management, mobile workforce management, energy trading and risk management, energy operations and energy analytics" ([ABB](https://new.abb.com/news/detail/13072/abb-acquires-ventyx-to-strengthen-its-network-management-business)). Neither that page nor TD World's names PassPort, and whether Ventyx went to Hitachi Energy with Power Grids was **not checked**. Design note: a work and asset management system (PassPort class) is where the approval for a settings change usually lives, so it is a fourth attach point for the `approval_ref` entry (§6, G2), read only, like the others.
+- **Item 10 (outside reaction):** not sought. Phase 0 needs no outside party.
+
+### Original questions
+
+
 
 1. **Home.** Keep this in the coop repo as `spec/drafts/grid-dispatch-record.md`, promoted to `spec/grid-record.md` when you approve it, with core.md §13.1 linking to it. *Recommend yes:* it reuses the signer registry and signed-event rules already there.
 2. **Use SCITT (RFC 9943) as the record and receipt format** instead of anything home-made. *Recommend yes:* standards track, generic by its own text, and verifiers already exist.
