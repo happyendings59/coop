@@ -38,6 +38,7 @@ This repository holds the **specification**, early contract sketches, and one wo
 | [spec/directory.md](spec/directory.md) | Open business directory: legal data sources, the loader, business pages, LinkedIn style owner claims, and notices |
 | [spec/document-delivery.md](spec/document-delivery.md) | The 2024 NFT-backed legal document delivery platform (Cardano and Monero as candidate networks), published with a 2026 revision note |
 | [spec/bill-to.md](spec/bill-to.md) | Bill To (DRAFT): send an order's bill to someone else as an NFT; the order waits until the payer pays, then settles. Contract sketch in [contracts/bill-to/](contracts/bill-to/) |
+| [spec/grid-record.md](spec/grid-record.md) | Grid Dispatch Record (PROPOSED): signed, witnessed, append-only log of grid dispatch instructions and relay settings changes, never in the control loop |
 | [spec/signature-login.md](spec/signature-login.md) | Signature login (DRAFT): no passwords or phone numbers; sign a challenge with your wallet, optionally pushed over SimpleX |
 | [spec/drafts/](spec/drafts/) | Stubs for shared ideas not yet specified: owner-controlled contacts, digital legal service, court filing checker |
 

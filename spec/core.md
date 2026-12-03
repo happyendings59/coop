@@ -236,6 +236,7 @@ SI everywhere by default: stored, displayed and in every record. Viewers may swi
 - **JC1.** Events (a delivery, a payment, an inspection, a check-in, a notice served) are recorded as they happen and signed by the parties involved, using the transaction engine and attestations (§4).
 - **JC2.** Each record's hash is anchored on-chain (§2), so any party, lawyer or court can verify it was not altered later, without trusting the operator that stored it.
 - **JC3.** Courts and clerks MAY plug in as signers (§4.1) to attest filings received, orders entered and hearings held.
+- **JC3a.** The same pattern applied to grid dispatch instructions and relay settings changes is specified in [grid-record.md](grid-record.md).
 
 ### 13.2 Fact ledger and stipulations
 
